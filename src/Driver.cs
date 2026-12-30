@@ -58,8 +58,10 @@ public sealed class Driver : MonoBehaviour
                 Finds.Update(Raid, now);
                 var gun = Raid.Gun;
                 Cheats.Update(now, gun);
-                if (!Menu.Open) Aim.Update(Raid, gun, Scale, now, Time.deltaTime);
+                if (MenuOpen) Aim.Clear();
+                else Aim.Update(Raid, gun, Scale, now, Time.deltaTime);
             }
+            else Aim.Clear();
         }
         catch (Exception e) { Report(e); }
         _updateMs = Ms(start);
@@ -203,7 +205,8 @@ public sealed class Driver : MonoBehaviour
             Overlay.Hud(mag?.Count ?? 0, mag?.MaxCount ?? 0, alive, nearest);
         }
         if (Settings.Crosshair) Overlay.Crosshair(Settings.ColCrosshair.Rgba);
-        if (Settings.AimAssist && Settings.AimCircle) Overlay.AimCircle(Settings.ColCrosshair.Rgba);
+        if (Settings.AimAssist && Settings.AimCircle && Settings.AimReach == AimReach.Circle) Overlay.AimCircle(Settings.ColCrosshair.Rgba);
+        if (Aim.Status != null) Overlay.AimStatus(Aim.Status, Aim.Locked);
 
         void Blip(Vector3 p, uint c, bool exfil)
         {

@@ -18,7 +18,7 @@ would be banned.
 | Players | Boxes, skeletons, health bars, names, weapons and distance. Targets change colour when you have a clear line of sight. Arrows point to targets outside your view. |
 | Loot | Loose items, containers and corpses with rouble values, a minimum value filter, and a search list that always shows matches. |
 | World | Extraction points with their status, grenade warnings, radar, clear weather, door unlocking. |
-| Combat | Aim assist, no recoil, no sway, unlimited ammo, no malfunctions, crosshair. |
+| Combat | Aim lock with bullet redirection, no recoil, no sway, unlimited ammo, no malfunctions, crosshair. |
 | Self | God mode, no fall damage, stamina, hunger and thirst, invisible to bots, fly, night and thermal vision, no visor, no flash. |
 
 ## Install

@@ -8,6 +8,7 @@ using EFT.InventoryLogic;
 using HarmonyLib;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using Overseer.Config;
+using UnityEngine;
 
 namespace Overseer.Features;
 
@@ -25,6 +26,11 @@ internal static class Patches
         if (Settings.GodMode) { Hook(typeof(ActiveHealthController), "ApplyDamage", nameof(Damage)); Hook(typeof(ActiveHealthController), "Kill", nameof(Kill)); }
         if (Settings.GodMode || Settings.NoFallDamage || Settings.Fly) Hook(typeof(ActiveHealthController), "HandleFall", nameof(Fall));
         if (Settings.Ghost) Hook(typeof(EnemyInfo), "CheckLookEnemy", nameof(Look));
+        if (Settings.AimAssist)
+        {
+            Hook(typeof(Player), "Rotate", nameof(Turn));
+            Hook(typeof(Player.FirearmController), "InitiateShot", nameof(Shot));
+        }
         if (Settings.NoMalfunctions) Hook(typeof(Player.FirearmController), "GetMalfunctionState", null, nameof(Malfunction));
     }
 
@@ -75,6 +81,16 @@ internal static class Patches
         var memory = __instance.Owner?.Memory;
         if (memory?.GoalEnemy != null && memory.GoalEnemy.Pointer == __instance.Pointer) memory.GoalEnemy = null;
         return false;
+    }
+
+    /// <summary>The mouse would drag the view off a locked target.</summary>
+    private static bool Turn(Player __instance) => !Aim.Locked || Driver.Raid.Me == null || __instance.Pointer != Driver.Raid.Me.Pointer;
+
+    private static void Shot(Player.FirearmController __instance, Ammo __1, Vector3 __2, ref Vector3 __3)
+    {
+        if (!Aim.Locked) return;
+        try { Aim.Redirect(__instance, __1?.InitialSpeed ?? 0f, __2, ref __3); }
+        catch (Exception e) { Plugin.Logger.LogError(e); }
     }
 
     private static void Malfunction(Player.FirearmController __instance, ref Weapon.EMalfunctionState __result)

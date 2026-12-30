@@ -275,5 +275,8 @@ public sealed class Overlay
         }
     }
 
+    public void AimStatus(string text, bool locked) =>
+        D.Text(D.Width * .5f, D.Height * .5f + 34 * _s, text, _font, locked ? Settings.ColVisible.Rgba : Theme.Rgb(240, 110, 80), Align.Center, true);
+
     public void AimCircle(uint c) => D.Circle(D.Width * .5f, D.Height * .5f, Settings.AimFov * _s, 1.2f, DrawList.Alpha(c, .5f));
 }

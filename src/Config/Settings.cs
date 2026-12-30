@@ -64,6 +64,7 @@ public sealed class ColorSetting
 
 public enum BoxStyle { Off, Corners, Full }
 public enum AimBone { Head, Chest }
+public enum AimReach { Circle, Screen, Around }
 
 public static class Settings
 {
@@ -90,9 +91,10 @@ public static class Settings
     public static Setting<KeyCode> UnlockKey;
 
     // Combat
-    public static Setting<bool> AimAssist, AimVisibleOnly, AimCircle, AimLead, NoRecoil, NoSway, UnlimitedAmmo, NoMalfunctions, Crosshair;
+    public static Setting<bool> AimAssist, AimVisibleOnly, AimCircle, AimLead, AimBullets, NoRecoil, NoSway, UnlimitedAmmo, NoMalfunctions, Crosshair;
     public static Setting<KeyCode> AimKey;
     public static Setting<AimBone> AimTarget;
+    public static Setting<AimReach> AimReach;
     public static Setting<float> AimFov, AimSmooth, AimRange;
     public static ColorSetting ColCrosshair;
 
@@ -161,6 +163,8 @@ public static class Settings
         AimVisibleOnly = B("Combat", "AimVisibleOnly", true, "Ignore targets behind cover");
         AimLead = B("Combat", "AimLead", true, "Lead moving targets using bullet speed");
         AimCircle = B("Combat", "AimCircle", true, "Show the aim radius");
+        AimReach = B("Combat", "AimReach", Config.AimReach.Screen, "Which enemies can be picked: inside the circle, anywhere on screen, or all around");
+        AimBullets = B("Combat", "BulletsToTarget", true, "Send your bullets to the locked target");
         AimFov = R("Combat", "SnapRadius", 400f, 20f, 1200f, "Only targets this close to the crosshair are picked, in pixels");
         AimSmooth = R("Combat", "SnapSmoothing", 0f, 0f, 30f, "0 snaps instantly, higher glides");
         AimRange = R("Combat", "AimRange", 200f, 10f, 800f, "Maximum distance in metres");

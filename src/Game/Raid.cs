@@ -222,7 +222,12 @@ public sealed class Raid
         if (now < t.NextSight) return;
         t.NextSight = now + .12f + (t.Player.Pointer >> 4 & 7) * .01f;
         if (_sightMask == 0) _sightMask = LayersMaskController.HighPolyWithTerrainNoGrassMask.value;
-        t.Visible = !Physics.Linecast(eye, head, _sightMask);
+        // Leave out both ends of the line: our own gear and theirs would count as cover
+        float x = head.x - eye.x, y = head.y - eye.y, z = head.z - eye.z, len = MathF.Sqrt(x * x + y * y + z * z);
+        if (len < 1f) { t.Visible = true; return; }
+        float a = .25f / len, b = 1f - .35f / len;
+        t.Visible = !Physics.Linecast(new Vector3 { x = eye.x + x * a, y = eye.y + y * a, z = eye.z + z * a },
+            new Vector3 { x = eye.x + x * b, y = eye.y + y * b, z = eye.z + z * b }, _sightMask);
     }
 
     public Player.FirearmController Gun => Me == null ? null : Me.HandsController?.TryCast<Player.FirearmController>();

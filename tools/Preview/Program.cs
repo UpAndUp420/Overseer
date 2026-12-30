@@ -86,7 +86,7 @@ unsafe
         overlay.Blip(-9, 22, 0, Settings.ColBoss.Rgba); overlay.Blip(-3, 60, 4, Settings.ColVisible.Rgba); overlay.Blip(14, 130, 0, Settings.ColPmc.Rgba);
         overlay.Blip(-60, -30, -5, Settings.ColPmc.Rgba); overlay.Blip(-200, 260, 0, Settings.ColExfil.Rgba, true);
         overlay.EndRadar();
-        overlay.Hud(7, 30, 14, 24); overlay.Crosshair(Settings.ColCrosshair.Rgba); overlay.AimCircle(Settings.ColCrosshair.Rgba);
+        overlay.Hud(7, 30, 14, 24); overlay.Crosshair(Settings.ColCrosshair.Rgba); overlay.AimStatus("Locked: Scav", true);
     }
 
     void Raster()

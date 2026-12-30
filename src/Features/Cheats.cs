@@ -85,7 +85,7 @@ internal sealed class Cheats
 
     private void Recoil(Player me)
     {
-        bool recoil = Settings.NoRecoil, sway = Settings.NoSway;
+        bool recoil = Settings.NoRecoil || Aim.Locked, sway = Settings.NoSway || Aim.Locked;
         if (!recoil && !sway && _original.Count == 0) return;
         var a = me.ProceduralWeaponAnimation;
         if (a == null) return;

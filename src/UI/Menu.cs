@@ -155,12 +155,14 @@ public sealed class Menu
                 g.Toggle("Enable", Settings.AimAssist);
                 g.Keybind("Hold key", Settings.AimKey);
                 g.Segmented("Aim at", Settings.AimTarget, ("Head", AimBone.Head), ("Chest", AimBone.Chest));
-                g.Slider("Radius", Settings.AimFov, 20, 1200, "0 'px'", 5);
+                g.Segmented("Pick from", Settings.AimReach, ("Circle", AimReach.Circle), ("Screen", AimReach.Screen), ("360°", AimReach.Around));
+                if (Settings.AimReach == AimReach.Circle) g.Slider("Circle size", Settings.AimFov, 20, 1200, "0 'px'", 5);
                 g.Slider("Smoothing (0 = snap)", Settings.AimSmooth, 0, 30, "0.0", .5f);
                 g.Slider("Range", Settings.AimRange, 10, 800, "0 'm'", 5);
                 g.Toggle("Visible targets only", Settings.AimVisibleOnly);
+                g.Toggle("Bullets go to target", Settings.AimBullets);
                 g.Toggle("Lead moving targets", Settings.AimLead);
-                g.Toggle("Show radius", Settings.AimCircle);
+                if (Settings.AimReach == AimReach.Circle) g.Toggle("Show circle", Settings.AimCircle);
                 g.EndCard();
                 break;
             case 4:
