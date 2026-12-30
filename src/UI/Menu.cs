@@ -155,8 +155,8 @@ public sealed class Menu
                 g.Toggle("Enable", Settings.AimAssist);
                 g.Keybind("Hold key", Settings.AimKey);
                 g.Segmented("Aim at", Settings.AimTarget, ("Head", AimBone.Head), ("Chest", AimBone.Chest));
-                g.Slider("Radius", Settings.AimFov, 20, 600, "0 'px'", 5);
-                g.Slider("Smoothing", Settings.AimSmooth, 0, 30, "0.0", .5f);
+                g.Slider("Radius", Settings.AimFov, 20, 1200, "0 'px'", 5);
+                g.Slider("Smoothing (0 = snap)", Settings.AimSmooth, 0, 30, "0.0", .5f);
                 g.Slider("Range", Settings.AimRange, 10, 800, "0 'm'", 5);
                 g.Toggle("Visible targets only", Settings.AimVisibleOnly);
                 g.Toggle("Lead moving targets", Settings.AimLead);

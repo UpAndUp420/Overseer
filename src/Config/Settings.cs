@@ -155,14 +155,14 @@ public static class Settings
         ColExfilClosed = C("World", "ColorExfilClosed", "8C8A7E");
         ColGrenade = C("World", "ColorGrenade", "FF4B3A");
 
-        AimAssist = B("Combat", "AimAssist", false, "Pull the aim to the nearest target while the key is held");
+        AimAssist = B("Combat", "AimAssist", false, "Snap to the target nearest the crosshair while the key is held");
         AimKey = B("Combat", "AimKey", KeyCode.Mouse4, "Hold to aim");
         AimTarget = B("Combat", "AimBone", AimBone.Head, "Where to aim");
         AimVisibleOnly = B("Combat", "AimVisibleOnly", true, "Ignore targets behind cover");
         AimLead = B("Combat", "AimLead", true, "Lead moving targets using bullet speed");
         AimCircle = B("Combat", "AimCircle", true, "Show the aim radius");
-        AimFov = R("Combat", "AimRadius", 140f, 20f, 600f, "Aim radius in pixels");
-        AimSmooth = R("Combat", "AimSmoothing", 6f, 0f, 30f, "0 snaps instantly");
+        AimFov = R("Combat", "SnapRadius", 400f, 20f, 1200f, "Only targets this close to the crosshair are picked, in pixels");
+        AimSmooth = R("Combat", "SnapSmoothing", 0f, 0f, 30f, "0 snaps instantly, higher glides");
         AimRange = R("Combat", "AimRange", 200f, 10f, 800f, "Maximum distance in metres");
         NoRecoil = B("Combat", "NoRecoil", false, "Remove recoil");
         NoSway = B("Combat", "NoSway", false, "Remove breathing and movement sway");

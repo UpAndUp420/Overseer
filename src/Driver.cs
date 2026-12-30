@@ -58,7 +58,7 @@ public sealed class Driver : MonoBehaviour
                 Finds.Update(Raid, now);
                 var gun = Raid.Gun;
                 Cheats.Update(now, gun);
-                if (!Menu.Open) Aim.Update(Raid, gun, Scale, Time.deltaTime);
+                if (!Menu.Open) Aim.Update(Raid, gun, Scale, now, Time.deltaTime);
             }
         }
         catch (Exception e) { Report(e); }
@@ -160,7 +160,7 @@ public sealed class Driver : MonoBehaviour
         fx /= fl; fz /= fl;
 
         var alive = 0; var nearest = float.MaxValue;
-        var needPlayers = Settings.Esp || Settings.Radar || Settings.Hud || Settings.AimAssist;
+        var needPlayers = Settings.Esp || Settings.Radar || Settings.Hud;
         if (needPlayers)
             foreach (var t in Raid.Contacts)
             {
@@ -170,7 +170,6 @@ public sealed class Driver : MonoBehaviour
                 alive++;
                 nearest = MathF.Min(nearest, t.Distance);
                 if (Settings.Esp && t.Distance <= Settings.EspRange) DrawTarget(t, view, now, fx, fz);
-                else if (Settings.AimAssist && t.Bones != null) Raid.Sight(t, view.Pos, t.Bones[Skel.Head].position, now);
             }
 
         if (Settings.Loot || Settings.Containers || Settings.Corpses)
@@ -216,8 +215,8 @@ public sealed class Driver : MonoBehaviour
 
     private static void DrawTarget(Contact t, in View view, float now, float fx, float fz)
     {
-        var headPos = t.Bones != null ? t.Bones[Skel.Head].position : new Vector3 { x = t.Position.x, y = t.Position.y + 1.65f, z = t.Position.z };
-        if (Settings.VisibleCheck || Settings.AimAssist) Raid.Sight(t, view.Pos, headPos, now);
+        var headPos = t.Head.position;
+        if (Settings.VisibleCheck) Raid.Sight(t, view.Pos, headPos, now);
 
         var top = new Vector3 { x = headPos.x, y = headPos.y + .22f, z = headPos.z };
         if (!view.Project(t.Position, out var feet) || !view.Project(top, out var head) || !(view.OnScreen(feet, 60) || view.OnScreen(head, 60)))

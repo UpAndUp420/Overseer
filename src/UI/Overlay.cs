@@ -17,6 +17,9 @@ public static class Skel
         "Base HumanLThigh1", "Base HumanLCalf", "Base HumanLFoot", "Base HumanRThigh1", "Base HumanRCalf", "Base HumanRFoot",
     };
 
+    /// <summary>The bone each one hangs from; stands in for a bone the model does not have.</summary>
+    public static readonly byte[] Parent = { Pelvis, Pelvis, Spine, Neck, Neck, LArm, LElbow, Neck, RArm, RElbow, Pelvis, LHip, LKnee, Pelvis, RHip, RKnee };
+
     public static readonly byte[] Links =
     {
         Pelvis, Spine, Spine, Neck, Neck, Head, Neck, LArm, LArm, LElbow, LElbow, LHand, Neck, RArm, RArm, RElbow, RElbow, RHand,

@@ -5,7 +5,7 @@ using Overseer.Config;
 
 namespace Overseer;
 
-[BepInPlugin(Id, "Overseer", "0.1.0")]
+[BepInPlugin(Id, "Overseer", "0.1.1")]
 [BepInProcess("EscapeFromTarkov.exe")]
 public sealed class Plugin : BasePlugin
 {
