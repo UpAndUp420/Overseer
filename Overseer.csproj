@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Point GameDir at your own SPT install: in LocalPaths.props (git-ignored) or with -p:GameDir="..." -->
+  <Import Project="LocalPaths.props" Condition="Exists('LocalPaths.props')" />
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Overseer</AssemblyName>
+    <RootNamespace>Overseer</RootNamespace>
+    <Version>0.1.0</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Optimize>true</Optimize>
+    <DebugType>embedded</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/overseer</PathMap>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <Bep>$(GameDir)/BepInEx</Bep>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
+    <Reference Include="$(Bep)/core/BepInEx.Core.dll;$(Bep)/core/BepInEx.Unity.IL2CPP.dll;$(Bep)/core/0Harmony.dll;$(Bep)/core/Il2CppInterop.Runtime.dll;$(Bep)/core/Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(Bep)/interop/*.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CheckGameDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(Bep)/interop/Assembly-CSharp.dll')" Text="GameDir is not set, or the game has not been started once with SPT. See README, 'Building'." />
+  </Target>
+  <Target Name="Deploy" AfterTargets="Build" Condition="'$(Deploy)' == 'true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Bep)/plugins/Overseer" />
+  </Target>
+</Project>
